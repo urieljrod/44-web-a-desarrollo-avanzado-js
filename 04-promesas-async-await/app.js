@@ -83,7 +83,7 @@ form.addEventListener('submit', (event) => {
 
 
 
-let isOpen = true
+/* let isOpen = true
 let eleccion_salsas = () => {
     return new Promise( ( resolve, reject ) => {
         setTimeout( () => {
@@ -103,4 +103,17 @@ cocina()
 
 console.log('Lavando platos')
 console.log('Limpiando mesas')
-console.log('Atendiendo clientes')
+console.log('Atendiendo clientes') */
+
+const mesasDisponibles = 5;  // Número de mesas disponibles para reservar
+function verificarDisponibilidad(mesasSolicitadas) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+       if (mesasSolicitadas <= mesasDisponibles) {
+        resolve(`Reserva confirmada: ${mesasSolicitadas} mesas disponibles`);
+      } else {
+        reject(`No hay suficientes mesas. Solo hay ${mesasDisponibles} disponibles`);
+      }
+    }, 2000); 
+  });
+}
